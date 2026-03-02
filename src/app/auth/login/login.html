@@ -1,0 +1,63 @@
+<div class="auth-container">
+  <h1>Login</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+    <label>
+      <span>Email</span>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="you@university.edu"
+      />
+    </label>
+    @if (form.get('email')?.touched && form.get('email')?.invalid) {
+      <div class="error">
+        Please enter a valid email.
+      </div>
+    }
+
+    <label>
+      <span>Password</span>
+      <div class="password-field">
+        <input
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Your password"
+        />
+        <button
+          type="button"
+          class="password-toggle"
+          (click)="togglePassword()"
+          aria-label="Toggle password visibility"
+        >
+        <i class="pi"></i>
+        </button>
+      </div>
+    </label>
+    @if (form.get('password')?.touched && form.get('password')?.invalid) {
+      <div class="error">
+        Password must be at least 6 characters.
+      </div>
+    }
+
+    <label>
+      <span>Device ID</span>
+      <input type="text" formControlName="deviceId" readonly />
+    </label>
+
+    <button type="submit" [disabled]="form.invalid || loading()">
+      {{ loading() ? 'Logging in...' : 'Login' }}
+    </button>
+
+    @if (error()) {
+      <div class="error">
+        {{ error() }}
+      </div>
+    }
+
+    <p class="link">
+      First time here?
+      <a routerLink="/activate">Activate your account</a>
+    </p>
+  </form>
+</div>

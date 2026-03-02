@@ -1,0 +1,54 @@
+<div class="auth-container">
+  <h1>Activate account</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+    <label>
+      <span>University email</span>
+      <input
+        type="email"
+        formControlName="universityEmail"
+        placeholder="you@university.edu"
+      />
+    </label>
+
+    <label>
+      <span>University code</span>
+      <input
+        type="text"
+        formControlName="universityCode"
+        placeholder="Your university code"
+      />
+    </label>
+
+    <label>
+      <span>New password</span>
+      <input
+        type="password"
+        formControlName="newPassword"
+        placeholder="Choose a password"
+      />
+    </label>
+
+    <label>
+      <span>Device ID</span>
+      <input type="text" formControlName="deviceId" readonly />
+    </label>
+
+    <button type="submit" [disabled]="form.invalid || loading()">
+      {{ loading() ? 'Activating...' : 'Activate account' }}
+    </button>
+
+    <div class="success" *ngIf="success()">
+      Account activated. Redirecting to login...
+    </div>
+
+    <div class="error" *ngIf="error()">
+      {{ error() }}
+    </div>
+
+    <p class="link">
+      Already activated?
+      <a routerLink="/login">Go to login</a>
+    </p>
+  </form>
+</div>
